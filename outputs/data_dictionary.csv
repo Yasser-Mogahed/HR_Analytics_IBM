@@ -1,0 +1,36 @@
+column,description,unit_or_scale,dtype,n_unique,n_missing,observed_min,observed_max,role
+Age,Employee age,years,int64,43,0,18,60,feature
+Attrition,Whether the employee left the company (TARGET),Yes / No,str,2,0,,,target
+BusinessTravel,Frequency of business travel,Non-Travel / Travel_Rarely / Travel_Frequently,str,3,0,,,feature
+DailyRate,"Daily rate (not reconciled with income, see 1.3)",currency units,int64,886,0,102,1499,feature
+Department,Department,Sales / R&D / HR,str,3,0,,,feature
+DistanceFromHome,Distance between home and work (unit not documented),distance units,int64,29,0,1,29,feature
+Education,Education level,1 Below College … 5 Doctor,int64,5,0,1,5,feature
+EducationField,Field of education,category,str,6,0,,,feature
+EmployeeCount,"Row count helper, always 1",constant,int64,1,0,1,1,constant
+EmployeeNumber,Unique employee id,id,int64,1470,0,1,2068,id
+EnvironmentSatisfaction,Satisfaction with work environment,1 Low … 4 Very High,int64,4,0,1,4,feature
+Gender,Gender,Male / Female,str,2,0,,,feature
+HourlyRate,"Hourly rate (not reconciled with income, see 1.3)",currency units,int64,71,0,30,100,feature
+JobInvolvement,Job involvement,1 Low … 4 Very High,int64,4,0,1,4,feature
+JobLevel,Seniority level,1 … 5,int64,5,0,1,5,feature
+JobRole,Job role,9 categories,str,9,0,,,feature
+JobSatisfaction,Job satisfaction,1 Low … 4 Very High,int64,4,0,1,4,feature
+MaritalStatus,Marital status,Single / Married / Divorced,str,3,0,,,feature
+MonthlyIncome,Monthly salary,USD per month (assumed currency),int64,1349,0,1009,19999,feature
+MonthlyRate,"Monthly rate (not reconciled with income, see 1.3)",currency units,int64,1427,0,2094,26999,feature
+NumCompaniesWorked,Number of previous employers,count,int64,10,0,0,9,feature
+Over18,"Over 18 flag, always Y",constant,str,1,0,,,constant
+OverTime,Works overtime,Yes / No,str,2,0,,,feature
+PercentSalaryHike,Last salary increase,percent,int64,15,0,11,25,feature
+PerformanceRating,Performance rating,1 Low … 4 Outstanding,int64,2,0,3,4,feature
+RelationshipSatisfaction,Satisfaction with relationships at work,1 Low … 4 Very High,int64,4,0,1,4,feature
+StandardHours,"Standard hours, always 80",constant,int64,1,0,80,80,constant
+StockOptionLevel,Stock option level,0 … 3,int64,4,0,0,3,feature
+TotalWorkingYears,Total career length,years,int64,40,0,0,40,feature
+TrainingTimesLastYear,Training sessions last year,count,int64,7,0,0,6,feature
+WorkLifeBalance,Work-life balance,1 Bad … 4 Best,int64,4,0,1,4,feature
+YearsAtCompany,Tenure at the company,years,int64,37,0,0,40,feature
+YearsInCurrentRole,Years in the current role,years,int64,19,0,0,18,feature
+YearsSinceLastPromotion,Years since last promotion,years,int64,16,0,0,15,feature
+YearsWithCurrManager,Years with the current manager,years,int64,18,0,0,17,feature

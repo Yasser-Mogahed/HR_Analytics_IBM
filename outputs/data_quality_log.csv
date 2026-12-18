@@ -1,0 +1,24 @@
+id,dimension,check,finding,status,action
+1,Completeness,Missing values in any column,0 missing cells,Pass,None needed
+2,Uniqueness,Fully duplicated rows,0 duplicate rows,Pass,None needed
+3,Uniqueness,Business key EmployeeNumber is unique and positive,"unique=True, min=1",Pass,Used as the business key
+4,Validity,Categorical columns only hold documented labels,0 unexpected labels,Pass,None needed
+5,Validity,Numeric / ordinal columns inside documented ranges,0 out-of-range values across 15 columns,Pass,None needed
+6,Validity,Data types match the dictionary,"all numeric columns are numeric, all labels are text",Pass,None needed
+7,Validity,Columns without any variation,"['EmployeeCount', 'Over18', 'StandardHours']",Issue,"Excluded from analysis (zero information): documented, not silently dropped"
+8,Plausibility,PerformanceRating uses the full 1-4 scale,"only levels [3, 4] occur ({3: 1244, 4: 226})",Accepted,"Kept, but treated as a weak signal (possible rating inflation)"
+9,Consistency,Category labels free of stray spaces / case variants,0 labels with whitespace issues,Pass,None needed
+10,Consistency,Each JobRole belongs to one Department,roles in several departments: {'Manager': 3},Accepted,"Only the generic 'Manager' role spans departments (one manager role per department): legitimate, kept"
+11,Consistency,YearsInCurrentRole <= YearsAtCompany,0 violations,Pass,None needed
+12,Consistency,YearsWithCurrManager <= YearsAtCompany,0 violations,Pass,None needed
+13,Consistency,YearsSinceLastPromotion <= YearsAtCompany,0 violations,Pass,None needed
+14,Consistency,YearsAtCompany <= TotalWorkingYears,0 violations,Pass,None needed
+15,Consistency,TotalWorkingYears <= Age - 15 (no child labour),0 violations,Pass,None needed
+16,Plausibility,DailyRate / HourlyRate / MonthlyRate agree with MonthlyIncome,"correlation with MonthlyIncome: hourly x160 = -0.02, monthly rate = 0.03, daily = 0.01 (would be near 1 if consistent)",Issue,Unresolved in the source. These three columns are NOT used for pay; MonthlyIncome is used instead
+17,Plausibility,Median income rises with JobLevel,"corr(JobLevel, income) = 0.95; monotonic = True",Pass,MonthlyIncome judged reliable
+18,Integrity,Referential integrity between tables,single flat table: no foreign keys to validate (the star schema was built separately in Power BI),N/A,Documented
+19,Integrity,Date / time consistency,no date columns; tenure logic is covered by the consistency rules above,N/A,Documented
+20,Bias,Class balance of the target,16.1% leavers vs 83.9% stayers,Accepted,Stratified CV and PR-AUC / lift used in Part 4
+21,Bias,Group representation,"Female 40%; Sales 30%, HR 4%, R&D 65%",Accepted,HR department is small (n=63): department-level conclusions need care
+22,Preparation,Constant columns removed,"['EmployeeCount', 'Over18', 'StandardHours']",Resolved,Dropped from the analysis dataset (kept in the raw file)
+23,Preparation,Records removed or values edited,"0 rows removed, 0 values changed",Resolved,Raw data kept intact; all changes are additive

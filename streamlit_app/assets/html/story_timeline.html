@@ -1,0 +1,19 @@
+<style>
+body{margin:0;font-family:Inter,sans-serif;color:#e6ebf5}
+.l{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding-top:34px}
+.l:before{content:"";position:absolute;top:12px;left:2%;height:3px;width:0;background:linear-gradient(90deg,#3b8bf0,#14d3a5,#f47230);border-radius:3px;animation:g 3s .3s ease-out forwards}
+@keyframes g{to{width:96%}}
+.s{position:relative;padding:14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);opacity:0;transform:translateY(12px);animation:u .6s forwards;font-size:13px;line-height:1.4}
+.s:before{content:"";position:absolute;top:-28px;left:16px;width:14px;height:14px;border-radius:50%;background:#070b16;border:3px solid #3b8bf0}
+.s b{display:block;font:700 15px 'Space Grotesk';margin-bottom:4px}.s span{color:#8b97ab}
+@keyframes u{to{opacity:1;transform:none}}
+@media(max-width:800px){.l{grid-template-columns:1fr 1fr}.l:before{display:none}.s:before{display:none}}
+</style>
+<div class=l>
+<div class=s style="animation-delay:.4s"><b>Trust the data</b><span>35 columns, 0 missing, 3 constants dropped</span></div>
+<div class=s style="animation-delay:.9s"><b>Find the pattern</b><span>Overtime doubles attrition to 30.5%</span></div>
+<div class=s style="animation-delay:1.4s"><b>Score the risk</b><span>Calibrated logistic model, AUC 0.84</span></div>
+<div class=s style="animation-delay:1.9s"><b>Test each action</b><span>What-if risk drop for 5 actions</span></div>
+<div class=s style="animation-delay:2.4s"><b>Optimize</b><span>MILP, proven optimal under budget</span></div>
+<div class=s style="animation-delay:2.9s"><b>Stress-test</b><span>2,000 Monte Carlo draws</span></div>
+</div>

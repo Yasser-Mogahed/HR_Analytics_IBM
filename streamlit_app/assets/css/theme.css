@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap');
+:root{--ink:#070b16;--panel:#0f1729;--line:rgba(255,255,255,.1);--blue:#3b8bf0;--orange:#f47230;--aqua:#14d3a5;--mut:#8b97ab}
+html,body,[data-testid=stApp]{background:radial-gradient(1200px 700px at 15% -10%,#13244a 0%,transparent 60%),radial-gradient(900px 600px at 100% 10%,#2a1710 0%,transparent 55%),var(--ink)!important;color:#e6ebf5;font-family:Inter,sans-serif}
+header[data-testid=stHeader]{background:transparent}#MainMenu,footer,[data-testid=stToolbar]{visibility:hidden}
+.block-container{max-width:1280px;padding-top:2.2rem}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.02em}
+.ph h1{font-size:2.6rem;margin:0 0 .2rem}.ph p{color:var(--mut);max-width:70ch;margin:0 0 1.4rem}
+.sowhat{border-left:3px solid var(--orange);padding:.6rem 1rem;margin:.4rem 0 1.4rem;background:rgba(244,114,48,.07);border-radius:0 10px 10px 0;max-width:90ch}
+.card{padding:20px 22px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);height:100%}
+.card h4{margin:0 0 .4rem;font-family:'Space Grotesk'}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
+.assume{background:rgba(244,114,48,.15);color:#ffa578;border:1px solid rgba(244,114,48,.45)}
+.ok{background:rgba(20,211,165,.14);color:#6ff0cd;border:1px solid rgba(20,211,165,.4)}
+.warn{background:rgba(244,114,48,.14);color:#ffa578;border:1px solid rgba(244,114,48,.4)}
+[data-testid=stMetric]{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:14px 16px;border-radius:12px}
+[data-testid=stMetricValue]{font-family:'Space Grotesk';font-weight:700}
+.stButton>button,[data-testid=stPageLink] a{border-radius:10px;border:1px solid rgba(59,139,240,.6);background:linear-gradient(135deg,#1e5fbf,#3b8bf0);color:#fff;font-weight:600}
+[data-baseweb=tab-list]{gap:6px}[data-baseweb=tab]{border-radius:10px 10px 0 0}
+[data-testid=stDataFrame]{border:1px solid var(--line);border-radius:12px}
+.foot{margin-top:3rem;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line);padding-top:1rem}
+.foot a{color:var(--blue)}

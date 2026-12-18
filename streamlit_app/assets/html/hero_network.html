@@ -1,0 +1,37 @@
+<style>
+html,body{margin:0;background:transparent;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+#w{position:relative;height:600px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:radial-gradient(800px 400px at 30% 20%,#12244a,#070b16)}
+canvas{position:absolute;inset:0}
+.t{position:absolute;left:44px;bottom:44px;right:44px;color:#e6ebf5;pointer-events:none}
+h1{font:700 clamp(30px,5vw,58px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0;max-width:16em;min-height:2.1em}
+h1 b{background:linear-gradient(90deg,#3b8bf0,#14d3a5,#f47230,#3b8bf0);background-size:300%;-webkit-background-clip:text;color:transparent;animation:s 6s linear infinite}
+@keyframes s{to{background-position:300%}}
+p{color:#9fb0cc;max-width:58ch;margin:14px 0 0;font-size:16px}
+.leg{position:absolute;top:20px;right:22px;color:#9fb0cc;font-size:13px;display:flex;gap:16px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+</style>
+<div id=w><canvas id=c></canvas>
+<div class=leg><span><i style="background:#3b8bf0"></i>stays</span><span><i style="background:#f47230"></i>leaves</span><span><i style="background:#14d3a5"></i>retained by the plan</span></div>
+<div class=t><h1 id=h></h1><p>1,470 employees, 237 who left, and a budget of $150,000. An integer-programming model decides who gets which retention action.</p></div></div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),w=document.getElementById('w');let W,H,m={x:-999,y:-999};
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rs(){W=c.width=w.clientWidth;H=c.height=w.clientHeight}rs();addEventListener('resize',rs);
+w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});w.addEventListener('mouseleave',()=>m.x=-999);
+const N=Math.min(150,Math.floor(W*H/4800)),P=[];
+for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,k:Math.random()<.161?1:0,r:2+Math.random()*2.2});
+let beams=[];
+setInterval(()=>{if(document.hidden)return;const o=P.filter(p=>p.k==1);if(!o.length)return;const t=o[Math.random()*o.length|0];
+let b=null,d=1e9;P.forEach(p=>{if(p.k==0){const q=Math.hypot(p.x-t.x,p.y-t.y);if(q<d){d=q;b=p}}});if(b)beams.push({a:b,t:t,s:performance.now()})},1300);
+const col=['59,139,240','244,114,48','20,211,165'];
+function f(n){x.clearRect(0,0,W,H);
+P.forEach(p=>{if(!rm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<170){p.x+=dx*.012;p.y+=dy*.012}}});
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<105){x.strokeStyle=`rgba(120,160,230,${.18*(1-d/105)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+beams=beams.filter(b=>{const p=(n-b.s)/1100;if(p>1){b.t.k=2;return false}
+x.strokeStyle=`rgba(20,211,165,${1-Math.abs(p-.5)*1.4})`;x.lineWidth=2;x.beginPath();x.moveTo(b.a.x,b.a.y);x.lineTo(b.a.x+(b.t.x-b.a.x)*p,b.a.y+(b.t.y-b.a.y)*p);x.stroke();x.lineWidth=1;return true});
+P.forEach(p=>{const pu=p.k==1?1+.45*Math.sin(n/260+p.x):1,rr=p.r*pu;x.shadowBlur=p.k?16:6;x.shadowColor=`rgb(${col[p.k]})`;x.fillStyle=`rgb(${col[p.k]})`;x.beginPath();x.arc(p.x,p.y,rr,0,7);x.fill()});x.shadowBlur=0;
+requestAnimationFrame(f)}requestAnimationFrame(f);
+const T='Who should we keep, and how do we pay for it?',h=document.getElementById('h');let i=0;
+(function ty(){h.innerHTML='<b>'+T.slice(0,i)+'</b>';if(i++<T.length)setTimeout(ty,rm?0:38)})();
+</script>

@@ -1,0 +1,4 @@
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(59,139,240,.55)}50%{box-shadow:0 0 0 14px rgba(59,139,240,0)}}
+[data-testid=stPageLink] a{animation:pulse 2.4s infinite}
+.stSpinner>div{border-top-color:var(--orange)!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

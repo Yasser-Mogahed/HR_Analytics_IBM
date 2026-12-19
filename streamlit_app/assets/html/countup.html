@@ -1,0 +1,22 @@
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#e8eefc;background:transparent}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:14px;padding:6px 2px 10px}
+.k{position:relative;overflow:hidden;padding:20px 20px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02));border:1px solid rgba(150,185,255,.15);
+box-shadow:0 18px 50px -24px rgba(20,60,160,.7);transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s;opacity:0;transform:translateY(16px);animation:u .6s forwards}
+.k:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--c),transparent)}
+.k:hover{transform:translateY(-5px);border-color:var(--c)}
+.i{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);margin-bottom:12px;font-size:17px}
+.v{font:700 clamp(26px,3vw,36px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.l{font-size:13px;color:#a9b9da;margin-top:7px;line-height:1.35}
+@keyframes u{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.k{animation:none;opacity:1;transform:none}}
+</style><div class="g" id="g"></div>
+<script>
+const items=__ITEMS__,g=document.getElementById('g'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+items.forEach((it,n)=>{g.insertAdjacentHTML('beforeend',`<div class="k" style="--c:${it.c};animation-delay:${n*80}ms"><div class="i">${it.i}</div><div class="v">${(it.pre||'')}0${(it.suf||'')}</div><div class="l">${it.l}</div></div>`)});
+const vs=document.querySelectorAll('.v');
+items.forEach((it,i)=>{const el=vs[i],s=performance.now()+i*80;
+(function f(n){const p=rm?1:Math.max(0,Math.min(1,(n-s)/1500)),e=1-Math.pow(1-p,3);
+el.textContent=(it.pre||'')+(it.v*e).toLocaleString('en-US',{minimumFractionDigits:it.d||0,maximumFractionDigits:it.d||0})+(it.suf||'');if(p<1)requestAnimationFrame(f)})(s)});
+</script>

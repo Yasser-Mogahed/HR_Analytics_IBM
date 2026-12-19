@@ -1,6 +1,6 @@
 """Regenerates the files in outputs/ that the Streamlit app reads, WITHOUT modifying the notebook.
 
-It loads Notebook/HR_Prescriptive_Analytics.ipynb, adds two helper cells in memory only (the action menu if the
+It loads Notebook/HR Prescriptive Analytics.ipynb, adds two helper cells in memory only (the action menu if the
 notebook does not define it, and the export step), runs it, and writes the CSV/JSON files. The .ipynb on disk is never saved.
 Needs: pip install nbformat nbclient ipykernel xgboost lightgbm seaborn   (plus requirements.txt)
 Run from the repo root:  python scripts/build_app_data.py
@@ -9,7 +9,7 @@ import hashlib, nbformat
 from pathlib import Path
 from nbclient import NotebookClient
 
-NB = Path(__file__).resolve().parents[1] / "Notebook" / "HR_Prescriptive_Analytics.ipynb"
+NB = Path(__file__).resolve().parents[1] / "Notebook" / "HR Prescriptive Analytics.ipynb"
 
 ACTIONS_CELL = '''pct = ASSUMPTIONS["salary_raise_pct"]; FC = ASSUMPTIONS["action_flat_cost"]
 raise_name = f"Salary raise (+{pct:.0%})"

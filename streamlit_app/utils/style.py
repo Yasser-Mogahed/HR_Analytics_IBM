@@ -1,14 +1,19 @@
 import streamlit as st
 from utils.paths import ASSETS_DIR
 
+
 def read(rel):
     return (ASSETS_DIR / rel).read_text(encoding="utf-8")
 
+
+def H(s):
+    """Flatten an HTML snippet so Markdown never mistakes indentation for a code block, and escape $ so it is never read as maths."""
+    return " ".join(line.strip() for line in s.strip().splitlines() if line.strip()).replace("$", "&#36;")
+
+
+def md(s):
+    st.markdown(H(s), unsafe_allow_html=True)
+
+
 def inject():
     st.markdown(f"<style>{read('css/theme.css')}\n{read('css/animations.css')}</style>", unsafe_allow_html=True)
-
-def hero(title, sub):
-    st.markdown(f"<div class='ph'><h1>{title}</h1><p>{sub}</p></div>", unsafe_allow_html=True)
-
-def sowhat(text):
-    st.markdown(f"<div class='sowhat'>{text}</div>", unsafe_allow_html=True)

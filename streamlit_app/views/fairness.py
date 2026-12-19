@@ -109,7 +109,7 @@ def render():
                      "sales reps supported": int((p.JobRole == "Sales Representative").sum()), "net savings ($)": kk["net"], "vs base plan ($)": kk["net"] - base_k["net"]})
     st.dataframe(pd.DataFrame(rows).round(0), width="stretch", hide_index=True, column_config={"spend ($)": st.column_config.NumberColumn(format="$%d"), "net savings ($)": st.column_config.NumberColumn(format="$%d"), "vs base plan ($)": st.column_config.NumberColumn(format="$%d")})
     kit.insight("A replacement-cost <b>floor</b> alone barely changes who is chosen, because the very low salaries still make these roles poor value per dollar. A <b>reserve</b> works directly. A bigger budget helps everyone but only reaches the lowest quintile late, since they are the last people the optimizer funds.", "blue", "info", "Reading")
-    kit.next_step("views/employee_lookup.py", "Continue: look up an employee", "From groups to people: see why any one employee is, or is not, in the plan.")
+    kit.next_step("views/recommendations.py", "Continue: the action plan", "We know the trade-offs. Now the plan, the rollout and the decisions leadership has to make.")
     kit.footer()
 
 

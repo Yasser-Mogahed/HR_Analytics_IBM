@@ -12,10 +12,10 @@ def _embed(html, height):
 from utils.style import read
 
 
-def hero(n, left, budget, net, roi, height=560):
+def hero(n, left, budget, net, roi, funded=0, height=560):
     html = (read("html/hero.html").replace("__H__", str(height)).replace("__N__", f"{n:,}").replace("__LEFT__", f"{left:,}")
             .replace("__LEAVE__", f"{100 * left / n:.1f}").replace("__STAY__", f"{100 - 100 * left / n:.1f}")
-            .replace("__BUDGET__", f"{budget / 1000:,.0f}").replace("__NET__", f"{net / 1000:,.0f}").replace("__ROI__", f"{roi:.2f}"))
+            .replace("__BUDGET__", f"{budget / 1000:,.0f}").replace("__NET__", f"{net / 1000:,.0f}").replace("__ROI__", f"{roi:.2f}").replace("__FUND__", f"{100 * funded / n:.1f}"))
     _embed(html, height + 8)
 
 

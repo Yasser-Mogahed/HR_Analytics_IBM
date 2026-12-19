@@ -36,7 +36,7 @@ def effects(df):
 
 
 def render():
-    kit.header("STEP 02 · UNDERSTAND", "search", "Who leaves?",
+    kit.header("STEP 01 · UNDERSTAND", "search", "Who leaves?",
                "Filter the workforce, pick any variable, and see which groups sit above the company attrition rate. Everything below recalculates from your filters.", "Attrition patterns")
     full = data.employees()
     with st.container(border=True):
@@ -130,7 +130,7 @@ def render():
     mL, mS = lv[num].median(), st_[num].median()
     kit.insight(f"Median {num} is <b>{mL:,.0f}</b> for leavers and <b>{mS:,.0f}</b> for stayers ({'lower' if mL < mS else 'higher'} for leavers).", "blue", "bulb", "Reading")
 
-    kit.section("Tenure curve and the org map", None, "building")
+    kit.section("Tenure curve and job roles", None, "building")
     t1, t2 = st.columns(2, gap="large")
     ten_df = df.groupby("YearsAtCompany").Attrition_flag.agg(rate="mean", n="size").reset_index()
     ten_df = ten_df[ten_df.n >= 20]
@@ -138,10 +138,14 @@ def render():
                              fill="tozeroy", fillcolor="rgba(77,151,255,.10)", customdata=ten_df.n, hovertemplate="%{x} years<br>%{y:.0%} left (n=%{customdata})<extra></extra>"))
     fig.update_yaxes(tickformat=".0%"); fig.update_xaxes(title="years at company")
     t1.plotly_chart(charts.finish(fig, 400, "Attrition by tenure", "bubble size = number of employees"), width="stretch")
-    s = df.groupby(["Department", "JobRole"]).Attrition_flag.agg(rate="mean", n="size").reset_index()
-    fig = px.sunburst(s, path=["Department", "JobRole"], values="n", color="rate", color_continuous_scale=charts.RISK_SCALE)
-    fig.update_coloraxes(colorbar_tickformat=".0%", colorbar_title="attrition")
-    t2.plotly_chart(charts.finish(fig, 400, "Headcount by role, coloured by attrition"), width="stretch")
+    s = df.groupby("JobRole").Attrition_flag.agg(rate="mean", n="size").reset_index().sort_values("rate")
+    avg = df.Attrition_flag.mean()
+    fig = go.Figure(go.Bar(x=s.rate, y=s.JobRole, orientation="h", marker_color=[charts.CORAL if r > avg else "#4a628f" for r in s.rate],
+                           text=[f"{r:.0%} · {n} people" for r, n in zip(s.rate, s.n)], textposition="outside", cliponaxis=False,
+                           hovertemplate="%{y}<br>%{x:.1%} left<extra></extra>"))
+    fig.add_vline(x=avg, line_dash="dash", line_color="#e8eefc", opacity=.6, annotation_text=f"average {avg:.1%}", annotation_position="top")
+    fig.update_xaxes(tickformat=".0%", range=[0, max(s.rate.max() * 1.55, avg * 1.5)], title="share who left")
+    t2.plotly_chart(charts.finish(fig, 400, "Attrition rate by job role", "orange = above the company average"), width="stretch")
     ot_rate = full.groupby("OverTime").Attrition_flag.mean()
     kit.insight(f"The strongest, cheapest lever is <b>overtime</b>: <b>{ot_rate['Yes']:.1%}</b> of overtime workers leave against <b>{ot_rate['No']:.1%}</b>. Early tenure and low pay also stack on top. "
                 "This is why the prescriptive plan later spends most of its slots on overtime relief.", "aqua", "target", "Take-away")

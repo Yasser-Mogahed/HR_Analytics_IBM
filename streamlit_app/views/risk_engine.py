@@ -18,7 +18,7 @@ def pretty(name):
 
 
 def render():
-    kit.header("STEP 03 · PREDICT", "activity", "The risk engine",
+    kit.header("STEP 02 · PREDICT", "activity", "The risk engine",
                "A calibrated logistic regression gives every employee a probability of leaving. It was picked over three tree-based models on PR-AUC, and calibrated so the optimizer can safely multiply probabilities by dollars.", "Predictive model")
     mc, df = data.csv("model_comparison.csv", index_col=0), data.employees()
     lr = mc.loc["Logistic regression"]; base = mc.loc["Baseline (no skill)"]

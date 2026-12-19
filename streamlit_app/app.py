@@ -10,15 +10,13 @@ style.inject()
 
 pages = {
     "Start": [st.Page("views/landing.py", title="Home", icon=":material/home:", default=True)],
-    "Understand": [st.Page("views/data_trust.py", title="Data Trust", icon=":material/verified_user:", url_path="data-trust"),
-                   st.Page("views/eda_who_leaves.py", title="Who Leaves", icon=":material/groups:", url_path="who-leaves")],
+    "Understand": [st.Page("views/eda_who_leaves.py", title="Who Leaves", icon=":material/groups:", url_path="who-leaves")],
     "Predict": [st.Page("views/risk_engine.py", title="Risk Engine", icon=":material/query_stats:", url_path="risk-engine"),
                 st.Page("views/risk_simulator.py", title="Risk Simulator", icon=":material/psychology:", url_path="risk-simulator")],
     "Decide": [st.Page("views/optimizer_lab.py", title="Optimizer Lab", icon=":material/calculate:", url_path="optimizer-lab"),
                st.Page("views/scenarios.py", title="Scenarios", icon=":material/science:", url_path="scenarios"),
                st.Page("views/fairness.py", title="Fairness & Equity", icon=":material/balance:", url_path="fairness")],
-    "Act": [st.Page("views/employee_lookup.py", title="Employee Lookup", icon=":material/person_search:", url_path="employee-lookup"),
-            st.Page("views/recommendations.py", title="Action Plan", icon=":material/task_alt:", url_path="action-plan")],
+    "Act": [st.Page("views/recommendations.py", title="Action Plan", icon=":material/task_alt:", url_path="action-plan")],
 }
 nav = st.navigation(pages, position="top")
 

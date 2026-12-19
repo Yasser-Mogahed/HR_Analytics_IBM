@@ -3,7 +3,7 @@ import streamlit as st
 from utils import optimizer as opt
 from utils.model import action_names
 
-DECISION_PAGES = {"optimizer-lab", "scenarios", "fairness", "risk-simulator", "employee-lookup", "action-plan"}
+DECISION_PAGES = {"optimizer-lab", "scenarios", "fairness", "risk-simulator", "action-plan"}
 
 
 def A():

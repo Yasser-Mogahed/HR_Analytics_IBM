@@ -20,10 +20,10 @@ def render():
     asm = data.assumptions()
     cost_attr = float((asm["replacement_cost_pct_of_annual_salary"] * 12 * df.loc[df.Attrition_flag == 1, "MonthlyIncome"]).sum())
 
-    hero.hero(n, left, asm["budget"], k["net savings ($)"], k["ROI"])
+    hero.hero(n, left, asm["budget"], k["net savings ($)"], k["ROI"], funded=int(k["employees supported"]))
     c1, c2, _ = st.columns([1.1, 1.1, 2.4])
     with c1:
-        st.page_link("views/data_trust.py", label="Start the story", icon=":material/play_arrow:", width="stretch")
+        st.page_link("views/eda_who_leaves.py", label="Start the story", icon=":material/play_arrow:", width="stretch")
     with c2:
         st.page_link("views/optimizer_lab.py", label="Open the optimizer", icon=":material/calculate:", width="stretch")
 
@@ -56,9 +56,9 @@ def render():
     kit.section("The journey", "Six steps from raw data to a funded plan. Each box opens its page.", "route")
     q1 = fa[(fa.SelectedEmployees == 0)]
     steps = [
-        ("01 · Trust the data", "shield", "aqua", f"{len(data.csv('data_quality_log.csv'))} quality checks, 0 missing cells, 0 rows removed.", "views/data_trust.py"),
-        ("02 · See who leaves", "search", "blue", f"Overtime workers leave at {ot['Yes'] / ot['No']:.1f}x the rate of the rest.", "views/eda_who_leaves.py"),
-        ("03 · Score the risk", "activity", "violet", f"Calibrated logistic model, AUC {auc:.2f}. Try any employee profile.", "views/risk_engine.py"),
+        ("01 · See who leaves", "search", "blue", f"Overtime workers leave at {ot['Yes'] / ot['No']:.1f}x the rate of the rest.", "views/eda_who_leaves.py"),
+        ("02 · Score the risk", "activity", "violet", f"Calibrated logistic model, AUC {auc:.2f}: who is likely to leave, and how sure are we.", "views/risk_engine.py"),
+        ("03 · Try a profile", "zap", "blue", "Build any employee and watch the model score it, explain it and price each action.", "views/risk_simulator.py"),
         ("04 · Optimize", "calc", "aqua", f"{k['employees supported']:.0f} people supported, {charts.usd(k['net savings ($)'], True)} net, solved to proven optimality.", "views/optimizer_lab.py"),
         ("05 · Stress-test", "flask", "amber", f"Profitable in {pwin:.0%} of 2,000 simulated worlds.", "views/scenarios.py"),
         ("06 · Check fairness", "scale", "coral", f"{len(q1)} groups get nothing from the pure-savings plan. We price the fix.", "views/fairness.py"),

@@ -17,30 +17,32 @@ p b{color:#fff}
 .leg{position:absolute;top:22px;right:26px;color:#b3c4e6;font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .leg span{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px)}
 .leg i{width:9px;height:9px;border-radius:50%}
+.tip{position:absolute;pointer-events:none;opacity:0;transition:opacity .15s;font:600 12px 'Plus Jakarta Sans';color:#fff;background:rgba(7,13,32,.88);border:1px solid rgba(150,185,255,.35);padding:6px 11px;border-radius:12px;white-space:nowrap;z-index:5}
 .hint{position:absolute;top:22px;left:28px;color:#6f86b3;font-size:12px}
 </style>
-<div id="w"><canvas id="c"></canvas><div class="hint">move your cursor over the network</div>
-<div class="leg"><span><i style="background:#4d97ff"></i>stays (__STAY__%)</span><span><i style="background:#ff7a45"></i>leaves (__LEAVE__%)</span><span><i style="background:#19d3b0"></i>retained by the plan</span></div>
+<div id="w"><canvas id="c"></canvas><div class="tip" id="tip"></div><div class="hint">hover a dot: stays · leaves · funded</div>
+<div class="leg"><span><i style="background:#4d97ff"></i>stays (__STAY__%)</span><span><i style="background:#ff7a45"></i>leaves (__LEAVE__%)</span><span><i style="background:#19d3b0"></i>funded by the plan (__FUND__%)</span></div>
 <div class="t"><div class="tag"><i></i> __N__ employees · __LEFT__ left · $__BUDGET__K budget</div><h1 id="h"></h1>
 <p>An integer-programming model decides <b>who</b> gets <b>which</b> retention action, and proves it is the best use of the budget: <b>$__NET__K</b> expected net savings, <b>__ROI__x</b> return.</p></div></div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d'),w=document.getElementById('w'),dpr=Math.min(2,devicePixelRatio||1);let W,H,m={x:-999,y:-999};
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function rs(){W=w.clientWidth;H=w.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
-w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});w.addEventListener('mouseleave',()=>m.x=-999);
-const N=Math.min(190,Math.floor(W*H/4200)),P=[],PL=__LEAVE__/100;
-for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,k:Math.random()<PL?1:0,r:2+Math.random()*2.4});
-let beams=[];
-setInterval(()=>{if(document.hidden)return;const o=P.filter(p=>p.k==1);if(!o.length)return;const t=o[Math.random()*o.length|0];
-let b=null,d=1e9;P.forEach(p=>{if(p.k==0){const q=Math.hypot(p.x-t.x,p.y-t.y);if(q<d){d=q;b=p}}});if(b)beams.push({a:b,t:t,s:performance.now()})},1100);
-const col=['77,151,255','255,122,69','25,211,176'];
+w.addEventListener('mousemove',e=>{const r=w.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});w.addEventListener('mouseleave',()=>{m.x=-999;m.y=-999});
+const N=Math.min(190,Math.floor(W*H/4200)),P=[],PL=__LEAVE__/100,PF=__FUND__/100;
+for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,hx:0,hy:0,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,k:Math.random()<PL?1:0,r:2+Math.random()*2.4,ph:Math.random()*6.3});
+const lv=P.filter(p=>p.k==1);for(let i=0;i<Math.max(2,Math.round(N*PF))&&i<lv.length;i++)lv[i].k=2;
+const col=['77,151,255','255,122,69','25,211,176'],nm=['Stays','Leaves (no action)','Funded by the plan: retention action'],tip=document.getElementById('tip');let hov=null;
 function f(n){x.clearRect(0,0,W,H);
 P.forEach(p=>{if(!rm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<190){p.x+=dx*.014;p.y+=dy*.014}}});
-for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<112){x.strokeStyle=`rgba(130,170,240,${.2*(1-d/112)})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-beams=beams.filter(b=>{const p=(n-b.s)/1100;if(p>1){b.t.k=2;return false}
-x.strokeStyle=`rgba(25,211,176,${1-Math.abs(p-.5)*1.4})`;x.lineWidth=2;x.beginPath();x.moveTo(b.a.x,b.a.y);x.lineTo(b.a.x+(b.t.x-b.a.x)*p,b.a.y+(b.t.y-b.a.y)*p);x.stroke();x.lineWidth=1;return true});
-P.forEach(p=>{const pu=p.k==1?1+.45*Math.sin(n/260+p.x):1,rr=p.r*pu;x.shadowBlur=p.k?18:7;x.shadowColor=`rgb(${col[p.k]})`;x.fillStyle=`rgb(${col[p.k]})`;x.beginPath();x.arc(p.x,p.y,rr,0,7);x.fill()});x.shadowBlur=0;
+const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);p.hx*=.9;p.hy*=.9;if(d<150&&d>1){const g=(1-d/150)*2.6;p.hx+=dx/d*g;p.hy+=dy/d*g}}
+p.dx=p.x+p.hx*6;p.dy=p.y+p.hy*6});
+hov=null;let bd=16;P.forEach(p=>{const d=Math.hypot(p.dx-m.x,p.dy-m.y);if(d<bd){bd=d;hov=p}});
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=P[i],b=P[j],d=Math.hypot(a.dx-b.dx,a.dy-b.dy);if(d<112){const hi=hov&&(a===hov||b===hov);x.strokeStyle=hi?`rgba(156,204,255,${.7*(1-d/112)+.2})`:`rgba(130,170,240,${.2*(1-d/112)})`;x.beginPath();x.moveTo(a.dx,a.dy);x.lineTo(b.dx,b.dy);x.stroke()}}
+P.forEach(p=>{const t=n/1000;
+if(p.k==2){const q=((t*.5+p.ph)%1);x.strokeStyle=`rgba(25,211,176,${.55*(1-q)})`;x.lineWidth=1.5;x.beginPath();x.arc(p.dx,p.dy,p.r+q*30,0,7);x.stroke();x.lineWidth=1}
+const pu=p.k==1?1+.4*Math.sin(t*3.8+p.ph):1,rr=p.r*pu*(p===hov?1.7:1)+(p.k==2?1.5:0);x.shadowBlur=p.k?18:7;x.shadowColor=`rgb(${col[p.k]})`;x.fillStyle=`rgb(${col[p.k]})`;x.beginPath();x.arc(p.dx,p.dy,rr,0,7);x.fill()});x.shadowBlur=0;
+if(hov){tip.textContent=nm[hov.k];tip.style.opacity=1;tip.style.left=Math.min(W-230,hov.dx+14)+'px';tip.style.top=Math.max(8,hov.dy-34)+'px'}else tip.style.opacity=0;
 requestAnimationFrame(f)}requestAnimationFrame(f);
 const T='Who should we keep, and how do we pay for it?',h=document.getElementById('h');let i=0;
 (function ty(){h.innerHTML='<b>'+T.slice(0,i)+'</b>';if(i++<T.length)setTimeout(ty,rm?0:34)})();

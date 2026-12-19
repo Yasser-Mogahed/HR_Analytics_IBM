@@ -4,8 +4,8 @@ from html import escape
 from ui.icons import svg
 from utils.style import md, H
 
-STEPS = {"landing": "Start", "data-trust": "Understand", "who-leaves": "Understand", "risk-engine": "Predict", "risk-simulator": "Predict",
-         "optimizer-lab": "Decide", "scenarios": "Decide", "fairness": "Decide", "employee-lookup": "Act", "action-plan": "Act"}
+STEPS = {"landing": "Start", "who-leaves": "Understand", "risk-engine": "Predict", "risk-simulator": "Predict",
+         "optimizer-lab": "Decide", "scenarios": "Decide", "fairness": "Decide", "action-plan": "Act"}
 
 
 def header(step, icon, title, sub, tag=None):

@@ -11,7 +11,7 @@ ACOL = {"Overtime relief": charts.CORAL, "Salary raise (+10%)": charts.VIOLET, "
 
 
 def render():
-    kit.header("STEP 08 · ACT", "clipboard", "Action plan",
+    kit.header("STEP 07 · ACT", "clipboard", "Action plan",
                "What HR should do, who it should do it for, what it costs, what it returns, and what we still do not know. The numbers follow the assumptions in the sidebar.", "Recommendations")
     kit.assumption_bar()
     A = state.A(); plan, k, meta = state.current()

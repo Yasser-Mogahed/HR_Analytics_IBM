@@ -1,0 +1,13 @@
+{
+  "replacement_cost_pct_of_annual_salary": 0.5,
+  "effectiveness_factor": 0.5,
+  "budget": 150000,
+  "action_cost_multiplier": 1.0,
+  "action_flat_cost": {
+    "Overtime relief": 2000,
+    "Training (+2 sessions)": 1500,
+    "Stock option (+1 level)": 3000,
+    "Flexible work (+1 WLB)": 1800
+  },
+  "salary_raise_pct": 0.1
+}

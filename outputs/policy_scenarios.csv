@@ -1,0 +1,6 @@
+policy,employees supported,net savings ($),ROI,status,cost of the policy ($)
+Base plan (all actions),73,417095.3145746654,2.780635430497769,Optimal,0.0
+No salary raises,73,417095.3145746654,2.780635430497769,Optimal,0.0
+No stock options,76,410838.7352169448,2.738924901446299,Optimal,6256.579357720562
+Overtime relief only,75,405859.15410195035,2.705727694013002,Optimal,11236.16047271504
+Department spend cap (headcount share + 15 pts),74,405326.8679058326,2.702179119372217,Optimal,11768.446668832796
